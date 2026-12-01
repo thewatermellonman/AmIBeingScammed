@@ -3,7 +3,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 df = pd.read_csv(
-    'data/SMSSpamCollection', 
+    'ISTHISASCAM/data/SMSSpamCollection', 
     sep="\t", 
     header=None,
     names=["label", "message"]
