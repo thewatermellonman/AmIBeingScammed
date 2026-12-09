@@ -6,7 +6,7 @@ from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.naive_bayes import MultinomialNB
 
 df = pd.read_csv(
-    'ISTHISASCAM/data/brainrot_dataset.csv', 
+    'data/brainrot_dataset.csv', 
 )
 
 print(df.head())
@@ -33,5 +33,5 @@ nb_model.fit(X_train_tfidf, train_df["label"])
 
 joblib.dump(
     (vectorizer, nb_model),
-    "ISTHISASCAM/brainrot_model.joblib"
+    "written/brainrot_model.joblib"
 )
