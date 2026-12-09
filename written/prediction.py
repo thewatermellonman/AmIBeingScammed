@@ -10,11 +10,14 @@ sample_rot = input("Enter your thoughts: ").lower()
 
 phrases = []
 
-with open("data/brainrot_triggers.csv", newline="") as f:
+with open("data/brainrot_triggers.csv", newline="", encoding="utf-8") as f:
     read = csv.reader(f)
     for row in read:
+        if not row:
+            continue
         phrase = row[0].strip().lower()
-        phrases.append(phrase)
+        if phrase:
+            phrases.append(phrase)
 
 matches = [p for p in phrases if p in sample_rot]
 
