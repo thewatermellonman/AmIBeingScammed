@@ -1,14 +1,12 @@
 import pandas as pd
+import joblib
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.naive_bayes import MultinomialNB
 
 df = pd.read_csv(
-    'ISTHISASCAM/data/SMSSpamCollection', 
-    sep="\t", 
-    header=None,
-    names=["label", "message"]
+    'ISTHISASCAM/data/brainrot_dataset.csv', 
 )
 
 print(df.head())
@@ -33,11 +31,7 @@ print(X_test_tfidf.shape)
 nb_model = MultinomialNB(alpha=1.0)
 nb_model.fit(X_train_tfidf, train_df["label"])
 
-y_pred = nb_model.predict(X_test_tfidf)
-
-print("\nConfusion Matrix:")
-print(classification_report(test_df["label"], y_pred))
-
-sample_sms = input("Scam or Ham?")
-sample_tfidf = vectorizer.transform([sample_sms])
-print("sample prediction:", nb_model.predict(sample_tfidf)[0])
+joblib.dump(
+    (vectorizer, nb_model),
+    "ISTHISASCAM/brainrot_model.joblib"
+)
