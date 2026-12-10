@@ -9,7 +9,7 @@ printed_info = False
 
 def callback(indata, frames, time, status):
     global printed_info
-    
+
     if status:
         print(status)
     
@@ -19,7 +19,9 @@ def callback(indata, frames, time, status):
         printed_info = True
 
     rms = np.sqrt(np.mean(indata**2))
-    print(f"RMS: {rms:.5f}")
+    bar_length = int(rms * 1000)
+
+    print("█" * bar_length)
 
 
 try:
