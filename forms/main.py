@@ -2,10 +2,9 @@ from fastapi import FastAPI, Form
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 from fastapi.responses import FileResponse
+from fastapi import HTTPException
 
 import sqlite3
-
-error = 0
 
 app = FastAPI()
 
@@ -51,26 +50,44 @@ def home():
 
 @app.post("/api/submissions")
 async def receive_submission(
-    new_slang: str = Form().strip(),
-    example_sentence: str = Form().strip()
+    new_slang: str = Form(),
+    example_sentence: str = Form(),
 
-    if len(new_slang) == 0 and len(example_sentence) == 0:
-        error = 3
-    else:
-        if len(new_slang) == 0:
-            error = 2
-    elif:
-        if len(example_sentence) == 0:
-            error = 1
 ):
-    connection = get_db_connection()
-    connection.execute(
-        """
-        INSERT INTO submissions (slang, example_sentence)
-        VALUES (?, ?)
-        """,
-        (new_slang, example_sentence)
-    )
+    try:
+        new_slang = new_slang.strip()
+        example_sentence = example_sentence.strip()
 
-    connection.commit()
-    connection.close()
+        if len(new_slang) == 0 or len(example_sentence) == 0:
+            raise HTTPException(status_code=400, detail="empty field")
+
+        if len(new_slang) > 100:
+            raise HTTPException(status_code=422, detail="slang has too many characters")
+
+        if len(example_sentence) > 500:
+            raise HTTPException(status_code=422, detail="example sentence has too many characters")
+        
+        connection = get_db_connection()
+        connection.execute(
+            """
+            INSERT INTO submissions (slang, example_sentence)
+            VALUES (?, ?)
+            """,
+            (new_slang, example_sentence)
+        )
+
+        connection.commit()
+
+        response = {
+                    "new_slang": new_slang,
+                    "example_sentence": example_sentence,
+                    "message": "Submission success"
+                }
+        return response
+
+    except HTTPException:
+        pass
+    finally:
+        connection = get_db_connection()
+        if connection:
+            connection.close()

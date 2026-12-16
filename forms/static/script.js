@@ -2,6 +2,10 @@ const form = document.getElementById("submission-form");
 const success = document.getElementById("success");
 const errormessage = document.getElementById("error")
 
+const data = await response.json();
+
+console.log(data.message);
+
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
