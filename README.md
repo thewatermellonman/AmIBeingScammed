@@ -1,2 +1,1 @@
-# AmIBeingScammed
-
+# Brainrot Detector

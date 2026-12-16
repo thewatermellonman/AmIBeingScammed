@@ -1,24 +1,21 @@
 import sounddevice as sd
-import numpy as np
 import queue
+import json
 
-SAMPLE_RATE = 44100
+from vosk import Model, KaldiRecognizer
+
+SAMPLE_RATE = 16000
 CHANNELS = 1
 BLOCK_SIZE = 1024
 
 audio_queue = queue.Queue()
 
-printed_info = False
+model = Model("models/vosk-model-small-en-us-0.15")
+rec = KaldiRecognizer(model, SAMPLE_RATE)
 
 def callback(indata, frames, time, status):
-    global printed_info
 
     audio_queue.put(bytes(indata))
-
-    audio = np.frombuffer(indata, dtype=np.int16)
-
-    rms = np.sqrt(np.mean(audio.astype(np.float32)**2))
-    print(f"RMS: {rms:2f}")
 
 try:
     with sd.RawInputStream(
@@ -30,12 +27,16 @@ try:
     ):
         print("recording, ctrl+c to stop")
 
+
         while True:
             audio_data = audio_queue.get()
 
-            print(len(audio_data))
+            if rec.AcceptWaveform(audio_data):
+                result = json.loads(rec.Result())
+                print("FINAL:", result["text"])
+            else:
+                result = json.loads(rec.PartialResult())
+                print("PARTIAL:", result["partial"])
 
-        while True:
-            sd.sleep(10000)
 except KeyboardInterrupt:
     print("\nstopped recording")

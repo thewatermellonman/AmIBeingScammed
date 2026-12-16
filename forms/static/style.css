@@ -1,0 +1,56 @@
+body {
+    text-align: center;
+}
+
+h2 {
+    font-family: 'Fredoka', sans-serif;
+}
+
+.logo {
+    text-align: center;
+}
+
+.brain {
+    font-family: 'Fredoka', sans-serif;
+    margin: 20px auto 0 auto;
+    font-size: 40px;
+}
+
+.detect {
+    margin: 0 auto 20px auto;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 25px;
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+form {
+    border: solid 2px black;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 10px;
+    max-width: 400px;
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+p {
+    padding: 10px;
+    font-family: 'Fredoka', sans-serif;
+}
+
+button {
+    width: 70px;
+    align-self: center;
+    font-family: 'Fredoka', sans-serif;
+}

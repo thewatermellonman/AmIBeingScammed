@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Brainrot Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+    <div class="logo">
+        <h1 class="brain">Brainrot</h1>
+        <h3 class="detect">Detector</h3>
+    </div>
+    <div class="container">
+        <form id="submission-form" action="/api/submissions" method="post">
+            <p>
+                This form is to help improve the dataset
+                my brainrot detector is based off of. 
+                Please submit honestly. All submissions are reviewed.
+                Thank you so much!!
+            </p>
+            <p>
+                <label for="slang">Slang</label>
+                <input type="text" id="slang" name="new_slang" />
+            </p>
+
+            <p>
+                <label for="example">Give an example of this word in a sentence</label>
+                <input type="text" id="example" name="example_sentence" />
+            </p>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <div id="success" class="success" hidden>
+        <h2>Submission Success!</h2>
+        <p>Thank you for helping me improve my brainrot detector! :D</p>
+    </div>
+
+    <p id="error" hidden>
+        Something went wrong... Try again?
+    </p>
+</body>
+</html>
