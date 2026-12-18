@@ -91,11 +91,11 @@ async def receive_submission(
 
     except sqlite3.Error as e:
         print(f"Error occured: {e}")
-        if connection != None:
+        if connection is not None:
             connection.rollback()
             raise HTTPException(status_code=500, detail="server error")
         else:
-            raise HTTPException(status_code=400, detail="connection failed")
+            raise HTTPException(status_code=500, detail="connection failed")
     finally:
         if connection:
             connection.close()
