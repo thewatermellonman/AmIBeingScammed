@@ -13,6 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = BASE_DIR.parent
 
 DATA_DIR = PROJECT_DIR / "data"
+DATA_DIR.mkdir(exist_ok=True)
 
 DB_PATH = DATA_DIR / "submission.db"
 
@@ -54,6 +55,9 @@ async def receive_submission(
     example_sentence: str = Form(),
 
 ):
+
+    connection = None
+
     try:
         new_slang = new_slang.strip()
         example_sentence = example_sentence.strip()
@@ -85,9 +89,13 @@ async def receive_submission(
                 }
         return response
 
-    except HTTPException:
-        pass
+    except sqlite3.Error as e:
+        print(f"Error occured: {e}")
+        if connection != None:
+            connection.rollback()
+            raise HTTPException(status_code=500, detail="server error")
+        else:
+            raise HTTPException(status_code=400, detail="connection failed")
     finally:
-        connection = get_db_connection()
         if connection:
             connection.close()
